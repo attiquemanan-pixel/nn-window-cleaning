@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NN Window Cleaning New Booking Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Geneva, Arial, sans-serif;
+            background: #f3f3fe;
+            padding: 20px;
+            color: #2c3345;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(180deg, #006ce5 0%, #0059c4 100%);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .form-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .form-description {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-body {
+            padding: 35px 40px;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3345;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #d10f0f;
+            margin-left: 3px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #c8ccd4;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.1);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 35px;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .name-group {
+            display: grid;
+            grid-template-columns: 80px 1fr 1fr;
+            gap: 10px;
+        }
+
+        .name-sublabel {
+            display: block;
+            font-size: 11px;
+            color: #6f7782;
+            margin-top: 4px;
+            font-weight: normal;
+        }
+
+        .address-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .address-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .price-display {
+            display: inline-block;
+            background: #e8f4fd;
+            border: 1px solid #0a66c2;
+            color: #0a66c2;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .file-upload {
+            border: 2px dashed #c8ccd4;
+            border-radius: 4px;
+            padding: 30px;
+            text-align: center;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #0a66c2;
+            background: #f5f9fc;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #6f7782;
+        }
+
+        .file-text {
+            color: #2c3345;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .file-subtext {
+            color: #6f7782;
+            font-size: 12px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #2c3345;
+        }
+
+        .signature-pad {
+            border: 1px solid #c8ccd4;
+            border-radius: 4px;
+            background: white;
+            cursor: crosshair;
+            display: block;
+            width: 100%;
+            height: 150px;
+        }
+
+        .signature-controls {
+            margin-top: 10px;
+        }
+
+        .clear-btn {
+            background: #f3f3f3;
+            border: 1px solid #c8ccd4;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: #e8e8e8;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            flex: 1;
+            padding: 14px 30px;
+            background: linear-gradient(180deg, #6ab142 0%, #5d9e3a 100%);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(180deg, #5d9e3a 0%, #528834 100%);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .clear-form-btn {
+            padding: 14px 30px;
+            background: white;
+            color: #2c3345;
+            border: 1px solid #c8ccd4;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .clear-form-btn:hover {
+            background: #f3f3f3;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .form-body {
+                padding: 25px 20px;
+            }
+
+            .name-group {
+                grid-template-columns: 1fr;
+            }
+
+            .address-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+        .honeypot {
+            position: absolute;
+            left: -9999px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <img src="nn-logo.png" alt="NN Cleaning Services" style="max-width: 200px; height: auto; margin-bottom: 20px;">
+            <h1 class="form-title">NN Window Cleaning New Booking Form</h1>
+            <p class="form-description">Once we receive the filed form, we will contact you shortly to confirm availability.</p>
+        </div>
+
+        <div class="form-body">
+            <div class="success-message" id="successMessage">
+                ✓ Thank you! Your booking form has been submitted successfully. We will contact you shortly.
+            </div>
+
+            <form id="bookingForm">
+                <!-- Representative -->
+                <div class="form-section">
+                    <label class="form-label">
+                        NN Cleaning Services Representative: <span class="required">*</span>
+                    </label>
+                    <select class="form-select" name="representative" required>
+                        <option value="">Please Select</option>
+                        <option value="Chris">Chris</option>
+                        <option value="Jack">Jack</option>
+                        <option value="Toby">Toby</option>
+                    </select>
+                </div>
+
+                <!-- Full Name -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Full Name <span class="required">*</span>
+                    </label>
+                    <div class="name-group">
+                        <div>
+                            <select class="form-select" name="prefix" required>
+                                <option value="Mr.">Mr.</option>
+                                <option value="Mrs.">Mrs.</option>
+                                <option value="Miss.">Miss.</option>
+                                <option value="Dr.">Dr.</option>
+                            </select>
+                            <span class="name-sublabel">Prefix</span>
+                        </div>
+                        <div>
+                            <input type="text" class="form-input" name="firstName" required>
+                            <span class="name-sublabel">First Name</span>
+                        </div>
+                        <div>
+                            <input type="text" class="form-input" name="lastName" required>
+                            <span class="name-sublabel">Last Name</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-section">
+                    <label class="form-label">
+                        E-mail <span class="required">*</span>
+                    </label>
+                    <input type="email" class="form-input" name="email" placeholder="example@example.com" required>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Phone Number <span class="required">*</span>
+                    </label>
+                    <input type="tel" class="form-input" name="phone" required>
+                </div>
+
+                <!-- Service Address -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Service Address <span class="required">*</span>
+                    </label>
+                    <div class="address-group">
+                        <input type="text" class="form-input" name="address1" placeholder="Street Address" required>
+                        <input type="text" class="form-input" name="address2" placeholder="Street Address Line 2">
+                        <div class="address-row">
+                            <input type="text" class="form-input" name="town" placeholder="Town" required>
+                            <input type="text" class="form-input" name="state" placeholder="State / Province" required>
+                        </div>
+                        <input type="text" class="form-input" name="postcode" placeholder="Post Code" required>
+                    </div>
+                </div>
+
+                <!-- Property Type -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Property Type
+                    </label>
+                    <select class="form-select" name="propertyType" id="propertyType">
+                        <option value="">Please Select</option>
+                        <option value="1-2bed" data-price="25">1/2 Bed House - upto 6 Windows</option>
+                        <option value="2-3bed" data-price="35">2/3 Bed House - upto 6 - 10 Windows</option>
+                        <option value="3-4bed" data-price="45">3/4 Bed House - upto 10 - 18 Windows</option>
+                        <option value="4-5bed" data-price="55">4/5 Bed House - upto 12 - 20 Windows</option>
+                        <option value="5+bed" data-price="75">5+ Bed House</option>
+                    </select>
+                    <div id="propertyPrice"></div>
+                </div>
+
+                <!-- Cleaning Frequency -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Cleaning Frequency Request:
+                    </label>
+                    <select class="form-select" name="frequency">
+                        <option value="">Please Select</option>
+                        <option value="4weeks">every 4 Weeks</option>
+                        <option value="6weeks">every 6 Weeks</option>
+                        <option value="8weeks">every 8 Weeks</option>
+                        <option value="12weeks">every 12 Weeks</option>
+                    </select>
+                </div>
+
+                <!-- Extras -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Extras (if required)
+                    </label>
+                    <select class="form-select" name="extras" id="extras">
+                        <option value="">Please Select</option>
+                        <option value="vlux" data-price="15">VLUX Cleaning</option>
+                        <option value="skylight" data-price="20">Sky Light Cleaning</option>
+                        <option value="conservatory" data-price="35">Conservatory Cleaning</option>
+                        <option value="garage" data-price="10">Garage Door Cleaning</option>
+                    </select>
+                    <div id="extrasPrice"></div>
+                </div>
+
+                <!-- Service Extras -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Service Extras (if required)
+                    </label>
+                    <select class="form-select" name="serviceExtras" id="serviceExtras">
+                        <option value="">Please Select</option>
+                        <option value="gutter-small" data-price="45">Gutter VAC Cleaning - 1/2 Bed House</option>
+                        <option value="gutter-medium" data-price="65">Gutter VAC Cleaning - 3/4 Bed House</option>
+                        <option value="gutter-large" data-price="85">Gutter VAC Cleaning - 5+ Bed House</option>
+                        <option value="facia-small" data-price="35">Facia Board Cleaning - 1/2 Bed House</option>
+                        <option value="facia-medium" data-price="55">Facia Board Cleaning - 3/4 Bed House</option>
+                        <option value="facia-large" data-price="75">Facia Board Cleaning - 5+ Bed House</option>
+                    </select>
+                    <div id="serviceExtrasPrice"></div>
+                </div>
+
+                <!-- Additional Notes -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Additional Notes or Instructions
+                    </label>
+                    <textarea class="form-textarea" name="notes"></textarea>
+                </div>
+
+                <!-- File Upload -->
+                <div class="form-section">
+                    <label class="form-label">
+                        File Upload
+                    </label>
+                    <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                        <div class="file-icon">📎</div>
+                        <div class="file-text">Browse Files</div>
+                        <div class="file-subtext">Drag and drop files here</div>
+                        <input type="file" id="fileInput" name="file">
+                    </div>
+                    <div id="fileName" style="margin-top: 10px; font-size: 13px; color: #6f7782;"></div>
+                </div>
+
+                <!-- Agreement Checkbox -->
+                <div class="form-section">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="agreement" name="agreement" required>
+                        <label for="agreement" class="checkbox-label">
+                            I agree to my windows being cleaned as above, and I understand I am committing to a minimum of 2 cleans. I will give at lease 24 hrs notice if I need to cancel.
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Signature -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Signature <span class="required">*</span>
+                    </label>
+                    <canvas id="signaturePad" class="signature-pad" width="670" height="150"></canvas>
+                    <div class="signature-controls">
+                        <button type="button" class="clear-btn" onclick="clearSignature()">Clear</button>
+                    </div>
+                    <input type="hidden" name="signature" id="signatureData" required>
+                </div>
+
+                <!-- Honeypot -->
+                <div class="honeypot">
+                    <label>Should be Empty:</label>
+                    <input type="text" name="honeypot" tabindex="-1">
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="submit-btn">Submit Form</button>
+                    <button type="button" class="clear-form-btn" onclick="clearForm()">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Signature Pad
+        const canvas = document.getElementById('signaturePad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let hasSignature = false;
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        // Touch events for mobile
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousedown', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousemove', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        });
+
+        canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            const mouseEvent = new MouseEvent('mouseup', {});
+            canvas.dispatchEvent(mouseEvent);
+        });
+
+        function startDrawing(e) {
+            isDrawing = true;
+            hasSignature = true;
+            const rect = canvas.getBoundingClientRect();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            if (isDrawing) {
+                isDrawing = false;
+                document.getElementById('signatureData').value = canvas.toDataURL();
+            }
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSignature = false;
+            document.getElementById('signatureData').value = '';
+        }
+
+        // Price calculation
+        function updatePrice(selectId, displayId) {
+            const select = document.getElementById(selectId);
+            const display = document.getElementById(displayId);
+            
+            select.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                const price = selectedOption.getAttribute('data-price');
+                
+                if (price) {
+                    display.innerHTML = `<span class="price-display">Approx. Price: £${price}</span>`;
+                } else {
+                    display.innerHTML = '';
+                }
+            });
+        }
+
+        updatePrice('propertyType', 'propertyPrice');
+        updatePrice('extras', 'extrasPrice');
+        updatePrice('serviceExtras', 'serviceExtrasPrice');
+
+        // File upload
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                document.getElementById('fileName').textContent = '📄 ' + fileName;
+            }
+        });
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Check honeypot
+            if (document.querySelector('input[name="honeypot"]').value) {
+                return; // Bot detected
+            }
+
+            // Validate signature
+            if (!hasSignature) {
+                alert('Please provide your signature before submitting.');
+                return;
+            }
+
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Reset form after delay
+            setTimeout(() => {
+                clearForm();
+                document.getElementById('successMessage').classList.remove('show');
+            }, 3000);
+        });
+
+        function clearForm() {
+            document.getElementById('bookingForm').reset();
+            clearSignature();
+            document.getElementById('fileName').textContent = '';
+            document.getElementById('propertyPrice').innerHTML = '';
+            document.getElementById('extrasPrice').innerHTML = '';
+            document.getElementById('serviceExtrasPrice').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
